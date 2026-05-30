@@ -56,3 +56,15 @@ if __name__ == "__main__":
     run_experiment(jobs1, "Три работы (базовый)")
     run_experiment(jobs2, "Две работы: выигрыш MLTH над LTH")
     run_experiment(jobs3, "Три работы: ожидание будущей")
+
+    # Пример 4: 50 случайных работ
+    n=50; k=25; d_max=50
+    q_max = r_max = int((1 / 50) * n * k * d_max) # Формула из статьи
+    jobs4 = []
+    for i in range(n):
+        r = random.randint(1, r_max)
+        d = random.randint(1, d_max)
+        q = random.randint(1, q_max)
+        jobs4.append(Job(i, r, d, q))
+
+    run_experiment(jobs4, "50 работ ")
